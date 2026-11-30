@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# WIP Note Files
+IDEAS.md
+TODO.md
