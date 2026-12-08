@@ -38,6 +38,7 @@ def main() -> None:
     n = 50
     for i in range(0, n):
         y = x @ x
+    torch.cuda.synchronize()
     end = perf_counter()
     print(y.device, y.shape)
     print(f"Time to run test matmul per calculation: {round((end-start)/n, 5)}s")
