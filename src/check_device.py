@@ -28,15 +28,19 @@ def main() -> None:
     else:
         device = "cpu"
 
-    start = perf_counter()
     print(f"Device Type: {device}")
-    x = torch.randn(1000, 1000, device=device)
-    y = x @ x
+    x = torch.randn(4096, 4096, device=device)
+    y = x @ x  # warmup calcuation
     if cuda_available:
         torch.cuda.synchronize()  # waits for GPU to finish
+
+    start = perf_counter()
+    n = 50
+    for i in range(0, n):
+        y = x @ x
     end = perf_counter()
     print(y.device, y.shape)
-    print(f"Time to run test matmul: {round(end-start,2)}s")
+    print(f"Time to run test matmul per calculation: {round((end-start)/n, 5)}s")
 
 
 if __name__ == "__main__":
