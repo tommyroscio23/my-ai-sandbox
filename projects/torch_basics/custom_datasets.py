@@ -13,8 +13,8 @@ class CustomImageDataset(Dataset):
         self,
         annotations_file: str,  # filename, label
         img_dir: str,
-        transform=None,
-        target_transform=None,
+        transform=None,  # to modify the features
+        target_transform=None,  # to modify the labels
     ):
         self.img_labels = pd.read_csv(annotations_file)
         self.img_dir = img_dir
