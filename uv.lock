@@ -2211,6 +2211,7 @@ version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "kaggle-environments" },
+    { name = "matplotlib" },
     { name = "torch" },
     { name = "torchvision" },
 ]
@@ -2218,6 +2219,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "kaggle-environments", specifier = ">=1.33.3" },
+    { name = "matplotlib", specifier = ">=3.11.2" },
     { name = "torch", specifier = ">=2.15.0", index = "https://download.pytorch.org/whl/cu132" },
     { name = "torchvision", index = "https://download.pytorch.org/whl/cu132" },
 ]
