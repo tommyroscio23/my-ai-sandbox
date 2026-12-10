@@ -227,3 +227,6 @@ IDEAS.md
 
 # Data folders
 data/FashionMNIST
+
+# Model folders
+projects/torch_basics/models

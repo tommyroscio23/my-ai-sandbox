@@ -83,9 +83,17 @@ if __name__ == "__main__":
     learning_rate = 1e-3  # how much to adjust the paramters at each batch/epoch
     optimizer = torch.optim.SGD(model.parameters(), lr=learning_rate)
 
+    # run optimization
     epochs = 10
     for t in range(epochs):
         print(f"Epoch {t+1}\n--------------------------")
         train_loop(train_dataloader, model, loss_fn, optimizer)
         test_loop(test_dataloader, model, loss_fn)
     print("Done!")
+
+    # save model weights
+    models_folder = "projects/torch_basics/models"
+    torch.save(model.state_dict(), models_folder + "/model_weigths.pth")
+
+    # save model
+    torch.save(model, models_folder + "/model.pth")
