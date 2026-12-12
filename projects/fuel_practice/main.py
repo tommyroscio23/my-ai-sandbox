@@ -1,10 +1,13 @@
+import numpy as np
 import pandas as pd
 import torch
+from torch import nn
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from torch.utils.data import TensorDataset, DataLoader
 from projects.fuel_practice.pipeline import download_tracks
 from projects.fuel_practice.config import NUMERIC_COLS, Y_COL
+from projects.fuel_practice.model import FuelNet
 
 if __name__ == "__main__":
 
@@ -37,4 +40,36 @@ if __name__ == "__main__":
     train_dl = DataLoader(train_ds, batch_size=batch_size, shuffle=True)
     test_dl = DataLoader(test_ds, batch_size=batch_size, shuffle=False)
 
-    print(next(iter(train_dl))[0].mean(dim=0))
+    # initialise model
+    model = FuelNet(in_features=len(NUMERIC_COLS))
+
+    # training loop
+    model.train()
+    epoch = 200
+    learning_rate = 2e-2
+    optimizer = torch.optim.Adam(model.parameters(), lr=learning_rate)
+    loss_fn = nn.MSELoss()
+
+    for _ in range(epoch):
+
+        loss_sum = 0
+        batch_count = 0
+
+        for batch, (X, y) in enumerate(train_dl):
+            batch_count = batch
+
+            # forward step
+            pred = model(X)
+
+            # get loss
+            loss = loss_fn(pred, y)
+            loss_sum += loss.item()
+
+            # backpropagation
+            optimizer.zero_grad()
+            loss.backward()
+
+            # weight adjustment
+            optimizer.step()
+
+        print(f"Average Loss for epoch {_}: {round(loss_sum/batch_count, 2)}")
