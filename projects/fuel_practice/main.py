@@ -1,19 +1,40 @@
 import pandas as pd
 import torch
 from sklearn.model_selection import train_test_split
-from torch.utils.data import TensorDataset
+from sklearn.preprocessing import StandardScaler
+from torch.utils.data import TensorDataset, DataLoader
 from projects.fuel_practice.pipeline import download_tracks
 from projects.fuel_practice.config import NUMERIC_COLS, Y_COL
 
-path = download_tracks()
-df = pd.read_csv(path)
-print(df.head())
+if __name__ == "__main__":
 
-# split data
-df_train, df_test = train_test_split(df, test_size=0.2, random_state=0)
+    path = download_tracks()
+    df = pd.read_csv(path)
+    print(df.head())
 
-# create tensors
-X_train = torch.tensor(df_train[NUMERIC_COLS].values, dtype=torch.float32)
-y_train = torch.tensor(df_train[Y_COL].values, dtype=torch.float32)
-X_test = torch.tensor(df_train[NUMERIC_COLS].values, dtype=torch.float32)
-y_test = torch.tensor(df_train[Y_COL].values, dtype=torch.float32)
+    # split data
+    df_train, df_test = train_test_split(
+        df[NUMERIC_COLS + Y_COL], test_size=0.2, random_state=0
+    )
+
+    # scale data
+    scaler = StandardScaler()
+    X_train = scaler.fit_transform(df_train[NUMERIC_COLS])
+    X_test = scaler.transform(df_test[NUMERIC_COLS])
+
+    # create tensors
+    X_train_ts = torch.tensor(X_train, dtype=torch.float32)
+    y_train_ts = torch.tensor(df_train[Y_COL].values, dtype=torch.float32)
+    X_test_ts = torch.tensor(X_test, dtype=torch.float32)
+    y_test_ts = torch.tensor(df_test[Y_COL].values, dtype=torch.float32)
+
+    # load tensors into Datasets
+    train_ds = TensorDataset(X_train_ts, y_train_ts)
+    test_ds = TensorDataset(X_test_ts, y_test_ts)
+
+    # create Dataloaders
+    batch_size = 128
+    train_dl = DataLoader(train_ds, batch_size=batch_size, shuffle=True)
+    test_dl = DataLoader(test_ds, batch_size=batch_size, shuffle=False)
+
+    print(next(iter(train_dl))[0].mean(dim=0))
