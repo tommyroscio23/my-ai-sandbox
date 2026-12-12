@@ -227,7 +227,7 @@ IDEAS.md
 
 # Data folders
 data/FashionMNIST
-data/spotify_tracks
+data/fuel
 
 # Model folders
 projects/torch_basics/models
