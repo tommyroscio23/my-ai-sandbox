@@ -39,7 +39,7 @@ if __name__ == "__main__":
 
     # create Dataloaders
     batch_size = 128
-    train_dl = DataLoader(train_ds, batch_size=batch_size, shuffle=True)
+    train_dl = DataLoader(train_ds, batch_size=batch_size, shuffle=True, drop_last=True)
     test_dl = DataLoader(test_ds, batch_size=batch_size, shuffle=False)
 
     # initialise model
