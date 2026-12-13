@@ -1,3 +1,4 @@
+from pathlib import Path
 import torch
 from torch import nn
 from projects.torch_basics.dataloaders import train_dataloader, test_dataloader
@@ -92,8 +93,9 @@ if __name__ == "__main__":
     print("Done!")
 
     # save model weights
-    models_folder = "projects/torch_basics/models"
-    torch.save(model.state_dict(), models_folder + "/model_weigths.pth")
+    models_dir = Path("projects/torch_basics/models")
+    models_dir.mkdir(parents=True, exist_ok=True)
+    torch.save(model.state_dict(), models_dir / "model_weigths.pth")
 
     # save model
-    torch.save(model, models_folder + "/model.pth")
+    torch.save(model, models_dir / "model.pth")
