@@ -8,6 +8,8 @@ from torch.utils.data import TensorDataset, DataLoader
 from projects.fuel_practice.pipeline import download_tracks
 from projects.fuel_practice.config import NUMERIC_COLS, Y_COL
 from projects.fuel_practice.model import FuelNet
+from projects.fuel_practice.train import fuel_training_loop
+from projects.fuel_practice.eval import fuel_eval
 
 if __name__ == "__main__":
 
@@ -41,35 +43,16 @@ if __name__ == "__main__":
     test_dl = DataLoader(test_ds, batch_size=batch_size, shuffle=False)
 
     # initialise model
+    torch.manual_seed(0)
     model = FuelNet(in_features=len(NUMERIC_COLS))
 
     # training loop
-    model.train()
     epoch = 200
-    learning_rate = 2e-2
+    learning_rate = 1e-3
     optimizer = torch.optim.Adam(model.parameters(), lr=learning_rate)
     loss_fn = nn.MSELoss()
 
     for _ in range(epoch):
-
-        loss_sum = 0
-        batch_count = 0
-
-        for batch, (X, y) in enumerate(train_dl):
-            batch_count = batch
-
-            # forward step
-            pred = model(X)
-
-            # get loss
-            loss = loss_fn(pred, y)
-            loss_sum += loss.item()
-
-            # backpropagation
-            optimizer.zero_grad()
-            loss.backward()
-
-            # weight adjustment
-            optimizer.step()
-
-        print(f"Average Loss for epoch {_}: {round(loss_sum/batch_count, 2)}")
+        print(f"\n--------------------------\nEpoch {_+1}")
+        fuel_training_loop(train_dl, model, loss_fn, optimizer)
+        fuel_eval(test_dl, model, loss_fn)
