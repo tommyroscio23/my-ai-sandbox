@@ -1,4 +1,4 @@
-import numpy as np
+import matplotlib.pyplot as plt
 import pandas as pd
 import torch
 from torch import nn
@@ -51,8 +51,19 @@ if __name__ == "__main__":
     learning_rate = 1e-3
     optimizer = torch.optim.Adam(model.parameters(), lr=learning_rate)
     loss_fn = nn.MSELoss()
+    training_losses = []
+    eval_losses = []
+    epochs = []
 
     for _ in range(epoch):
-        print(f"\n--------------------------\nEpoch {_+1}")
-        fuel_training_loop(train_dl, model, loss_fn, optimizer)
-        fuel_eval(test_dl, model, loss_fn)
+        training_losses.append(fuel_training_loop(train_dl, model, loss_fn, optimizer))
+        eval_losses.append(fuel_eval(test_dl, model, loss_fn))
+        epochs.append(_ + 1)
+
+    fig, ax = plt.subplots()
+    ax.plot(epochs[10:], training_losses[10:], label="Train")
+    ax.plot(epochs[10:], eval_losses[10:], label="Eval")
+    ax.set_xlabel("Epoch")
+    ax.set_ylabel("MSE Loss")
+    ax.legend()
+    plt.show()

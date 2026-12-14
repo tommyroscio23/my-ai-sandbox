@@ -3,7 +3,7 @@ from torch import nn
 from torch.utils.data import DataLoader
 
 
-def fuel_eval(dataloader: DataLoader, model: nn.Module, loss_fn):
+def fuel_eval(dataloader: DataLoader, model: nn.Module, loss_fn) -> float:
     model.eval()
     batches = len(dataloader)
     test_loss = 0
@@ -14,4 +14,4 @@ def fuel_eval(dataloader: DataLoader, model: nn.Module, loss_fn):
             test_loss += loss_fn(pred, y).item()
 
     test_loss /= batches
-    print(f"Avg loss: {test_loss: >6.1f}\n")
+    return test_loss

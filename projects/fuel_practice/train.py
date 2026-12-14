@@ -4,7 +4,7 @@ from torch import nn
 
 def fuel_training_loop(
     dataloader: torch.utils.data.DataLoader, model: nn.Module, loss_fn, optimizer
-):
+) -> float:
     model.train()
     loss_sum = 0
     batch_count = 0
@@ -26,4 +26,4 @@ def fuel_training_loop(
         # weight adjustment
         optimizer.step()
 
-    print(f"Average Loss for epoch: {round(loss_sum/batch_count, 2)}")
+    return loss_sum / batch_count
