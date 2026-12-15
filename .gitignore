@@ -231,3 +231,4 @@ data/fuel
 
 # Model folders
 torch_basics/models
+models/weights
