@@ -1,8 +1,8 @@
 from pathlib import Path
 import torch
 from torch import nn
-from torch_basics.dataloaders import train_dataloader, test_dataloader
-from torch_basics.build_model import NeuralNetwork
+from FashionMNIST.dataloaders import train_dataloader, test_dataloader
+from FashionMNIST.build_model import NeuralNetwork
 
 """
 Optimisation loop happens in three steps:

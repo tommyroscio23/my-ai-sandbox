@@ -1,6 +1,6 @@
 import matplotlib.pyplot as plt
 from torch.utils.data import DataLoader
-from torch_basics.load_datasets import training_data, test_data
+from FashionMNIST.load_datasets import training_data, test_data
 
 """
 Dataloader is an iterable abstracts that makes batching, shuffling and retrieval process 
