@@ -1,6 +1,6 @@
 import torch
 from torch import nn
-from src.device import get_device
+from utils.device import get_device
 
 device = get_device()
 

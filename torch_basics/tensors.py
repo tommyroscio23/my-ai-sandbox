@@ -1,6 +1,6 @@
 import torch
 import numpy as np
-from src.device import get_device
+from utils.device import get_device
 
 torch.set_default_device(get_device())  # setting default device (CPU by default)
 

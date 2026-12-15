@@ -1,7 +1,7 @@
 import argparse
 from time import perf_counter
 import torch
-from src.device import get_device
+from utils.device import get_device
 
 
 def main() -> None:

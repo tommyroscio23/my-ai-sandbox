@@ -5,11 +5,11 @@ from torch import nn
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from torch.utils.data import TensorDataset, DataLoader
-from projects.fuel_practice.pipeline import download_tracks
-from projects.fuel_practice.config import NUMERIC_COLS, Y_COL
-from projects.fuel_practice.model import FuelNet
-from projects.fuel_practice.train import fuel_training_loop
-from projects.fuel_practice.eval import fuel_eval
+from fuel_practice.pipeline import download_tracks
+from fuel_practice.config import NUMERIC_COLS, Y_COL
+from fuel_practice.model import FuelNet
+from fuel_practice.train import fuel_training_loop
+from fuel_practice.eval import fuel_eval
 
 if __name__ == "__main__":
 

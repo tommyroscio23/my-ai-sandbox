@@ -1,6 +1,6 @@
 import random
 import kaggle_environments as ke
-from agent import random_agent, leftmost_agent
+from connectx.agent import random_agent, leftmost_agent
 
 if __name__ == "__main__":
 

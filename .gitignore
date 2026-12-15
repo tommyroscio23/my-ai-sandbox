@@ -230,4 +230,4 @@ data/FashionMNIST
 data/fuel
 
 # Model folders
-projects/torch_basics/models
+torch_basics/models
