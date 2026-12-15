@@ -5,7 +5,7 @@ from torch import nn
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from torch.utils.data import TensorDataset, DataLoader
-from fuel_practice.pipeline import download_tracks
+from utils.data_retrieval import get_kaggle_data
 from fuel_practice.config import NUMERIC_COLS, Y_COL
 from fuel_practice.model import FuelNet
 from fuel_practice.train import fuel_training_loop
@@ -13,7 +13,10 @@ from fuel_practice.eval import fuel_eval
 
 if __name__ == "__main__":
 
-    path = download_tracks()
+    handle = "ryanholbrook/dl-course-data"
+    file = "fuel.csv"
+    out_dir = "data/fuel/"
+    path = get_kaggle_data(handle, file, out_dir)
     df = pd.read_csv(path)
     print(df.head())
 
