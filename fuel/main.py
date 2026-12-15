@@ -6,10 +6,10 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from torch.utils.data import TensorDataset, DataLoader
 from utils.data_retrieval import get_kaggle_data
-from fuel_practice.config import NUMERIC_COLS, Y_COL
-from fuel_practice.model import FuelNet
-from fuel_practice.train import fuel_training_loop
-from fuel_practice.eval import fuel_eval
+from fuel.config import NUMERIC_COLS, Y_COL
+from fuel.model import FuelNet
+from fuel.train import fuel_training_loop
+from fuel.eval import fuel_eval
 
 if __name__ == "__main__":
 
