@@ -93,7 +93,7 @@ if __name__ == "__main__":
     print("Done!")
 
     # save model weights
-    models_dir = Path("projects/torch_basics/models")
+    models_dir = Path("torch_basics/models")
     models_dir.mkdir(parents=True, exist_ok=True)
     torch.save(model.state_dict(), models_dir / "model_weigths.pth")
 
