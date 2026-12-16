@@ -20,7 +20,7 @@ def get_valid_columns(boards: torch.Tensor) -> torch.Tensor:
     True = valid
     """
     boards_sum = boards.sum(dim=1)
-    return boards_sum[:, 0, :] == 0
+    return (boards_sum[:, 0, :] == 0)[0]
 
 
 if __name__ == "__main__":

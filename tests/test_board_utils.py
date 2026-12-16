@@ -1,69 +1,56 @@
+import pytest
+import random
 import torch
 from connectx.board_utils import encode_board, get_valid_columns
-from utils.device import get_device
 
-test_board = [
-    0,
-    1,
-    1,
-    1,
-    1,
-    2,
-    0,
-    0,
-    2,
-    1,
-    2,
-    1,
-    2,
-    0,
-    0,
-    1,
-    1,
-    2,
-    1,
-    2,
-    1,
-    0,
-    2,
-    1,
-    1,
-    1,
-    2,
-    1,
-    0,
-    2,
-    2,
-    2,
-    1,
-    2,
-    2,
-    0,
-    1,
-    1,
-    2,
-    1,
-    2,
-    1,
-]
+random.seed(42)
 
-player_board = [0 if x == 2 else x for x in test_board]
-device = get_device()
-board = encode_board(test_board, 1, device)
 
-# test correct output shape return
-size_test = board.shape == torch.Size([1, 2, 6, 7])
-print(f"Size Test: {size_test}")
+def zero_board():
+    return [0] * 42
 
-# test correct player switching
-player_1_test = board
-player_2_test = encode_board(test_board, 2, device)
-player_inversing_test = (player_1_test[0][0] == player_2_test[0][1]).sum().item() == 42
-print(f"Player inversing test: {player_inversing_test}")
 
-# test correct valid columns
-valid_columns_test = (
-    get_valid_columns(board)
-    == torch.tensor([True, False, False, False, False, False, True], device=device)
-).sum().item() == 7
-print(f"Valid columns test: {valid_columns_test}")
+def full_board():
+    return [random.randint(1, 2) for _ in range(0, 42)]
+
+
+def three_full_columns_board():
+    return [random.randint(1, 2) if i < 3 else 0 for i in range(0, 7)] * 6
+
+
+@pytest.mark.parametrize(
+    "board",
+    [zero_board(), full_board(), three_full_columns_board()],
+    ids=["zero", "full", "three_full"],
+)
+def test_board_encoding(device, board):
+    encoded = encode_board(board=board, player_mark=1, device=device)
+    assert encoded.shape == torch.Size([1, 2, 6, 7])
+    assert encoded.dtype == torch.float32
+    assert encoded.sum().item() == sum([1 if i >= 1 else 0 for i in board])
+
+
+@pytest.mark.parametrize(
+    "board",
+    [zero_board(), full_board(), three_full_columns_board()],
+    ids=["zero", "full", "three_full"],
+)
+def test_player_switching(device, board):
+    encoded_p1 = encode_board(board=board, player_mark=1, device=device)
+    encoded_p2 = encode_board(board=board, player_mark=2, device=device)
+    assert torch.equal(encoded_p1[0][0], encoded_p2[0][1])
+    assert torch.equal(encoded_p1[0][1], encoded_p2[0][0])
+
+
+@pytest.mark.parametrize(
+    "board",
+    [zero_board(), full_board(), three_full_columns_board()],
+    ids=["zero", "full", "three_full"],
+)
+def test_valid_columns(device, board):
+    encoded = encode_board(board=board, player_mark=1, device=device)
+    batch = torch.cat([encoded, encoded], dim=0)
+    valid_columns = get_valid_columns(batch)
+    top_row = board[0:7]
+    top_row_valid = torch.tensor(top_row, dtype=torch.float32, device=device) == 0
+    assert torch.equal(valid_columns, top_row_valid)
