@@ -1,6 +1,6 @@
 import random
 import kaggle_environments as ke
-from connectx.agent import random_agent, leftmost_agent
+from connectx.agents import random_agent, leftmost_agent, n_step_lookahead
 
 if __name__ == "__main__":
 
@@ -8,7 +8,7 @@ if __name__ == "__main__":
 
     # Simulating a match between two agents
     env = ke.make("connectx", debug=True)
-    env.run([random_agent, leftmost_agent])
+    env.run(["negamax", n_step_lookahead])
     print(env.render(mode="ansi"))
     statuses = [player["status"] for player in env.state]
     rewards = [player["reward"] for player in env.state]
